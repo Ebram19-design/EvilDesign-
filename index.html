@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVIL DESIGN</title>
+  <style>
+/* MAIN BRAND TITLE */
+.hero-brand {
+    font-size: clamp(48px, 12vw, 85px);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+    color: #ffffff;
+    animation: brandFade 1.2s ease forwards;
+}
+
+.hero-brand span {
+    color: #b99aff;
+    text-shadow: 0 0 25px rgba(185,154,255,0.35);
+}
+
+@keyframes brandFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}    
+/* IMAGE LIGHTBOX */
+.image-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.image-viewer img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.image-viewer .close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292431;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #b99aff;
+}
+
+header p {
+  color: #aaa;
+}
+
+.hero {
+  padding: 110px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #b99aff;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.8;
+}
+
+.works {
+  padding: 30px 7% 80px;
+}
+
+.works h2 {
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project {
+  height: 220px;
+  background: #292431;
+  border: 1px solid #514361;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+  border-color: #b99aff;
+}
+
+.project img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  border-top: 1px solid #292431;
+}
+
+footer h2 {
+  color: #b99aff;
+  margin-bottom: 15px;
+}
+
+footer p {
+  color: #888;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .project {
+        aspect-ratio: 27 / 16;
+        height: auto;
+    }
+
+    .works h2 {
+        font-size: 25px;
+    }
+}
+
+.project img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+  
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.social-links a {
+    color: #b99aff;
+    text-decoration: none;
+    border: 1px solid #b99aff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #b99aff;
+    color: #101014;
+}
+
+/* EVIL DESIGN GALLERY ANIMATION */
+
+.project {
+    overflow: hidden;
+    animation: projectFadeIn 0.8s ease both;
+    transition: transform 0.35s ease;
+}
+
+.project img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+}
+
+.project:hover img {
+    transform: scale(1.07);
+    filter: brightness(1.12);
+}
+
+.project:active img {
+    transform: scale(1.04);
+}
+
+.project:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.project:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.project:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.project:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.project:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+@keyframes projectFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hero p {
+    font-size: 20px !important;
+    line-height: 2;
+    color: #aaa;
+    text-align: center;
+    direction: rtl;
+    max-width: 90%;
+    margin: 30px auto;
+}
+
+.hero h1 {
+    font-size: 30px;
+    line-height: 1.8;
+    text-align: center;
+    direction: rtl;
+  }
+</style>
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+.gallery img {
+    width: 90%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EVIL<span>.</span></div>
+  <p>PORTFOLIO</p>
+</header>
+
+<section class="hero">
+  
+  <div class="hero-brand">
+<section class="hero">
+
+    <div class="hero-brand">
+        EviL <span>DeSigN</span>
+    </div>
+
+    <h1>طراحی فراتر از <span>محدودیت‌ها.</span></h1>
+
+    <p dir="rtl">
+        ذهن‌های خلاق، طراحی‌های منحصربه‌فرد.
+        <br>
+        به ایول دیزاین خوش آمدید.
+    </p>
+
+</section>
+<section class="works">
+    <h2>SELECTED WORKS</h2>
+
+    <div class="projects">
+
+        <div class="project">
+            <img src="./Images/project1.jpg" alt="Project 1">
+        </div>
+
+        <div class="project">
+            <img src="./Images/project2.jpg" alt="Project 2">
+        </div>
+
+        <div class="project">
+            <img src="./Images/project3.jpg" alt="Project 3">
+        </div>
+
+        <div class="project">
+            <img src="./Images/project4.jpg" alt="Project 4">
+        </div>
+
+        <div class="project">
+            <img src="./Images/project5.jpg" alt="Project 5">
+        </div>
+
+        <div class="project">
+            <img src="./Images/project6.jpg" alt="Project 6">
+        </div>
+
+    </div>
+</section>
+
+  </div>
+</section>
+
+
+<>
+    <h2>LET'S CONNECT</h2>
+
+    <div class="social-links">
+        <a href="https://t.me/E7RAM" target="_blank">
+            TELEGRAM @E7RAM
+        </a>
+
+        <a href="https://rubika.ir/itsHiddeN" target="_blank">
+            RUBIKA @itsHiddeN
+        </a>
+    </div>
+
+
+ <p>EVIL DESIGN © 2026</p>   
+  </footer>  
+
+  
+<!-- FULLSCREEN IMAGE GALLERY -->
+<div class="image-viewer" id="imageViewer">
+    <span class="close" onclick="closeViewer()">&times;</span>
+
+    <button class="prev" onclick="changeImage(-1)">&#10094;</button>
+
+    <img id="viewerImage" src="" alt="Preview">
+
+    <button class="next" onclick="changeImage(1)">&#10095;</button>
+</div>
+
+<script>
+const images = document.querySelectorAll(".project img");
+const viewer = document.getElementById("imageViewer");
+const viewerImage = document.getElementById("viewerImage");
+
+let currentImage = 0;
+
+images.forEach((img, index) => {
+    img.style.cursor = "pointer";
+
+    img.addEventListener("click", () => {
+        currentImage = index;
+        openViewer();
+    });
+});
+
+function openViewer() {
+    viewerImage.src = images[currentImage].src;
+    viewer.style.display = "flex";
+    document.body.style.overflow = "hidden";
+}
+
+function closeViewer() {
+    viewer.style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+function changeImage(direction) {
+    currentImage =
+        (currentImage + direction + images.length) % images.length;
+
+    viewerImage.src = images[currentImage].src;
+}
+
+document.addEventListener("keydown", (event) => {
+    if (viewer.style.display !== "flex") return;
+
+    if (event.key === "Escape") closeViewer();
+    if (event.key === "ArrowRight") changeImage(1);
+    if (event.key === "ArrowLeft") changeImage(-1);
+});
+</script>
+
+</body>
+</html>
+
+
+
